@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb       # H2 메모리 DB 예시 (MySQL, Postgres로 교체 가능)
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: create             # 애플리케이션 시작 시 스키마 새로 생성
+    defer-datasource-initialization: true  # ✅ data.sql 실행을 보장하는 핵심 옵션
+    show-sql: true                 # 실행되는 SQL을 콘솔에 출력
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: always                 # 항상 schema.sql / data.sql 실행
